@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DrivePilot AI | Chalapathi Institute of Technology</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f1f5fb;color:#10294c}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;transition:0.2s}
+.layout{display:flex;min-height:100vh}
+
+/* LEFT SIDEBAR */
+.sidebar{
+ width:260px;
+ background:
+  radial-gradient(circle at top left, rgba(79, 172, 254, 0.24), transparent 55%),
+  linear-gradient(180deg, #07162e 0%, #0d2752 55%, #061224 100%);
+ color:white;
+ padding:22px 15px;
+ flex-shrink:0;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ border-right:1px solid rgba(135, 206, 250, 0.16);
+ box-shadow:6px 0 24px rgba(6, 18, 36, 0.16);
+}
+.logo{font-size:24px;font-weight:800;margin:10px 10px 26px;letter-spacing:.2px}
+.logo span{color:#69c3ff}
+.navbtn{
+ display:block;width:100%;padding:12px 15px;margin:4px 0;
+ background:transparent;color:#d8e6f9;border:1px solid transparent;
+ text-align:left;border-radius:10px;font-weight:600;font-size:14px
+}
+.navbtn:hover{
+ background:rgba(105, 195, 255, 0.12);
+ border-color:rgba(140, 205, 255, 0.2);
+ color:#ffffff;
+ transform:translateX(2px)
+}
+.navbtn.active{
+ background:linear-gradient(90deg, #1b6ec2 0%, #145396 100%);
+ border-color:rgba(140, 205, 255, 0.35);
+ color:white;
+ box-shadow:0 4px 12px rgba(20, 83, 150, 0.4)
+}
+.sidebar-footer{
+ font-size:12px;line-height:1.7;color:#afc4df;margin:25px 10px 5px;
+ border-top:1px solid rgba(140, 205, 255, 0.16);padding-top:15px
+}
+
+.main{flex:1;min-width:0}
+.topbar{
+ background:white;padding:18px 30px;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #dce6f2;position:sticky;top:0;z-index:5
+}
+.topbar h1{font-size:23px;margin:0}
+.muted{color:#6c7f9c;font-size:13.5px}
+.online{background:#e8f7ee;color:#07844a;padding:8px 14px;border-radius:30px;font-weight:bold;font-size:13px}
+.content{padding:26px;max-width:1600px;margin:auto}
+
+/* FRONT-VIEW CAMPUS HERO */
+.hero{
+ background:linear-gradient(90deg, rgba(6, 26, 56, 0.72) 0%, rgba(6, 26, 56, 0.22) 55%, rgba(6, 26, 56, 0.08) 100%),
+ url('/static/campus.jpg') center center / cover no-repeat,
+ linear-gradient(135deg,#0b1e3a,#176ab6);
+ min-height:330px;color:white;border-radius:18px;
+ padding:46px 38px;display:flex;align-items:flex-end;box-shadow:0 10px 25px rgba(11,30,58,0.12)
+}
+.hero h2{font-size:44px;margin:8px 0 18px;text-shadow:0 2px 12px rgba(0,0,0,0.45)}
+.hero .college{font-weight:700;letter-spacing:1.2px;color:#8ccdff;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,0.5)}
+
+.heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:26px 0 16px}
+.heading h2{margin:0;font-size:25px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.card,.panel{
+ background:white;border:1px solid #e0e8f2;
+ border-radius:15px;padding:22px;margin-bottom:18px;
+ box-shadow:0 2px 8px rgba(16,41,76,0.03)
+}
+.card{border-top:4px solid #176ab6}
+.card.green{border-top-color:#0d9458}
+.card .number{font-size:34px;font-weight:800;color:#104983;margin:10px 0 6px}
+.card.green .number{color:#0a7545}
+.btn{
+ border:0;background:#176ab6;color:white;
+ padding:10px 16px;border-radius:9px;font-weight:600;display:inline-flex;align-items:center;gap:6px;font-size:13.5px
+}
+.btn:hover{background:#0c4e91}
+.btn.success{background:#0d8a50}
+.btn.success:hover{background:#096b3d}
+.btn.secondary{background:#e8f0fa;color:#174879}
+.btn.secondary:hover{background:#d7e5f7}
+.btn.danger{background:#b9382d}
+.btn.danger:hover{background:#96281f}
+.btn.small{padding:5px 9px;font-size:11.5px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:600;color:#274469}
+input,select,textarea{
+ width:100%;padding:10px 12px;border:1px solid #d2deec;
+ border-radius:9px;background:white;color:#19324e
+}
+input:focus,select:focus{outline:none;border-color:#176ab6;box-shadow:0 0 0 3px rgba(23,106,182,0.12)}
+.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:15px}
+.searchbox{max-width:340px;width:100%}
+.tablewrap{overflow:auto;border:1px solid #e7edf5;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #e7edf5;font-size:13px}
+th{background:#f4f8fd;color:#294e7a;font-weight:700;text-transform:uppercase;font-size:11.5px;letter-spacing:.4px}
+tr:hover{background:#f9fbff}
+.badge{padding:4px 9px;border-radius:20px;font-size:11.5px;font-weight:700;background:#e8f0fa;color:#174879;display:inline-block}
+.badge.placed,.badge.allocated,.badge.added,.badge.allocation,.badge.bulk_upload,.badge.restored,.badge.present{background:#e6f7ee;color:#087a45}
+.badge.deleted,.badge.reset,.badge.absent{background:#fff0ef;color:#b42318}
+.badge.updated,.badge.pending,.badge.skill{background:#fff7e6;color:#9a6700}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.message{padding:12px;border-radius:9px;background:#e7f6ee;color:#09683e;margin-top:12px;font-size:13.5px}
+.message.error{background:#fff0ef;color:#b42318}
+.chatbox{height:380px;overflow:auto;background:#f4f7fc;padding:18px;border-radius:12px;border:1px solid #e2eaf3}
+.bubble{padding:12px 15px;margin:10px 0;border-radius:12px;white-space:pre-wrap;line-height:1.55;font-size:14px}
+.bubble.user{background:#1b589b;color:white;margin-left:22%;text-align:right}
+.bubble.bot{background:white;border:1px solid #dbe5f0;margin-right:14%;color:#10294c}
+.chatrow{display:flex;gap:10px;margin-top:14px}
+.chatrow input{flex:1}
+.footer{text-align:center;color:#7b8ba1;padding:25px;font-size:12px}
+#toast{
+ position:fixed;right:25px;top:25px;background:#123c70;
+ color:white;padding:14px 18px;border-radius:10px;z-index:20;
+ box-shadow:0 8px 25px rgba(0,0,0,0.2);font-weight:600
+}
+.hidden{display:none!important}
+.warning{background:#fff5f4;border:1px solid #f4c6c1;padding:18px;border-radius:12px}
+.alloc-box{background:#f0f7ff;border:1px solid #cce2fa;padding:18px;border-radius:12px;margin-bottom:18px}
+
+.notice-board-wrapper{
+ background:white;border:2px solid #10294c;border-radius:12px;padding:24px;margin-bottom:20px
+}
+.notice-header{
+ text-align:center;border-bottom:2px solid #10294c;padding-bottom:14px;margin-bottom:20px
+}
+.notice-header h2{margin:0;font-size:22px;letter-spacing:.5px;color:#0b1e3a;text-transform:uppercase}
+.notice-header h3{margin:6px 0 4px;font-size:16px;color:#176ab6;text-transform:uppercase}
+.notice-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:#334e70;margin-top:10px;font-weight:600}
+.room-sheet{
+ border:1.5px solid #9ab3d1;border-radius:10px;padding:18px;margin-bottom:24px;background:#fff;page-break-inside:avoid
+}
+.room-sheet-banner{
+ display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+ background:#f0f6fc;border:1px solid #c6dbf2;padding:12px 16px;border-radius:8px;margin-bottom:14px
+}
+.room-sheet-banner h4{margin:0;font-size:17px;color:#0b1e3a}
+.room-sheet table{min-width:100%;border:1px solid #b8c9de}
+.room-sheet th{background:#e8f0fa;color:#0b1e3a;border:1px solid #b8c9de}
+.room-sheet td{border:1px solid #d5e0ed;padding:8px 10px}
+.notice-sign-row{
+ display:flex;justify-content:space-between;margin-top:24px;padding-top:10px;font-size:13px;font-weight:600;color:#274469
+}
+.tab-pills{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+
+.hall-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.hall-ticket{
+ border:2px solid #10294c;border-radius:12px;padding:18px;background:#fff;page-break-inside:avoid
+}
+.hall-top{
+ display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #10294c;padding-bottom:10px;margin-bottom:12px
+}
+.hall-rows{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13px}
+.hall-badge-box{
+ margin-top:12px;background:#f0f7ff;border:1px solid #b8d3f2;padding:10px 12px;border-radius:8px;
+ display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#0b1e3a
+}
+
+@media print{
+ body{background:white!important;color:black!important}
+ .sidebar,.topbar,.footer,.no-print,#toast{display:none!important}
+ .layout,.main,.content{display:block!important;padding:0!important;margin:0!important;max-width:100%!important}
+ .notice-board-wrapper{border:none!important;padding:0!important;margin:0!important;box-shadow:none!important}
+ .room-sheet{border:1.5px solid #000!important;border-radius:0!important;page-break-after:always;margin-bottom:0!important}
+ .room-sheet:last-child{page-break-after:auto}
+ .hall-grid{grid-template-columns:1fr 1fr!important;gap:12px!important}
+ .hall-ticket{border:1.5px solid #000!important;border-radius:6px!important}
+ .room-sheet-banner,.hall-badge-box{background:#f2f2f2!important;border:1px solid #000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .room-sheet th{background:#e6e6e6!important;color:#000!important;border:1px solid #000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .room-sheet td{border:1px solid #000!important;color:#000!important}
+}
+
+@media(max-width:1100px){
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .formgrid,.hall-grid{grid-template-columns:1fr}
+}
+@media(max-width:750px){
+ .layout{display:block}.sidebar{width:100%;padding:12px}
+ .navbtn{display:inline-block;width:auto;font-size:12px;padding:8px 11px}
+ .cards,.formgrid,.hall-grid{grid-template-columns:1fr}
+ .hero{padding:28px;min-height:240px}.hero h2{font-size:32px}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div>
+  <div class="logo">✦ DrivePilot <span>AI</span></div>
+  <nav id="navigation"></nav>
+ </div>
+ <div class="sidebar-footer">
+  <strong>Campus Placement Cell</strong><br>
+  Chalapathi Institute of Technology<br>
+  <span style="color:#8ccdff">Min 50% + Skill Match</span>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div>
+   <h1>DrivePilot AI</h1>
+   <div class="muted">Campus Placement Management System</div>
+  </div>
+  <div class="online" id="status">●Ready</div>
+ </header>
+ <div class="content" id="content"></div>
+ <div class="footer">DrivePilot AI | Chalapathi Institute of Technology | Image: /static/campus.jpg</div>
+</main>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script>
+const STORAGE_KEY="drivepilot_ai_v2";
+const MIN_FLOOR_PCT=50;
+
+const pages=[
+ ["Dashboard","dashboard"],
+ ["Students","students"],
+ ["Faculty","faculty"],
+ ["Companies","companies"],
+ ["Eligibility Check","eligibility"],
+ ["Placement Drives","drives"],
+ ["Drive Requirements","placement_drives"],
+ ["Rooms","rooms"],
+ ["Allocations & Notice","allocations"],
+ ["Hall Tickets","hall_tickets"],
+ ["History & Deleted","history"],
+ ["AI Assistant","chat"]
+];
+
+const config={
+ students:[
+  ["roll_number","Roll Number","text"],
+  ["full_name","Full Name","text"],
+  ["email","Email","email"],
+  ["phone","Phone","text"],
+  ["branch","Branch (e.g. CSE, ECE)","text"],
+  ["percentage","Percentage","number"],
+  ["skills","Skills (e.g. Salesforce, SAP, Python, SQL)","text"],
+  ["placement_status","Status (Unplaced / Placed)","text"]
+ ],
+ faculty:[
+  ["full_name","Full Name","text"],
+  ["email","Email","email"],
+  ["phone","Phone","text"],
+  ["department","Department","text"],
+  ["specialization","Specialization","text"]
+ ],
+ companies:[
+  ["company_name","Company Name","text"],
+  ["name","Display Name","text"],
+  ["required_skills","Required Skills","text"],
+  ["minimum_percentage","Minimum Percentage","number"],
+  ["job_role","Job Role","text"],
+  ["package_lpa","Package (LPA)","number"]
+ ],
+ drives:[
+  ["company_id","Company ID","number"],
+  ["drive_title","Drive Title","text"],
+  ["drive_date","Drive Date","date"],
+  ["min_percentage","Min Percentage","number"],
+  ["required_skills","Required Skills","text"],
+  ["eligible_branches","Eligible Branches (ALL or CSE,IT)","text"],
+  ["group_size","Max Group Size","number"],
+  ["status","Status","text"]
+ ],
+ placement_drives:[
+  ["company_id","Company ID","number"],
+  ["title","Drive Title","text"],
+  ["drive_date","Drive Date","date"],
+  ["min_percentage","Minimum Percentage","number"],
+  ["required_skills","Required Skills","text"],
+  ["eligible_branches","Eligible Branches","text"],
+  ["vacancies","Vacancies","number"]
+ ],
+ rooms:[
+  ["room_name","Room / Lab Name","text"],
+  ["name","Display Name","text"],
+  ["capacity","Seating Capacity","number"],
+  ["location","Block / Floor Location","text"]
+ ],
+ allocations:[
+  ["drive_id","Drive ID","number"],
+  ["student_id","Student ID","number"],
+  ["faculty_id","Faculty ID","number"],
+  ["room_id","Room ID","number"],
+  ["group_number","Group Number","number"],
+  ["seat_number","Seat Number","number"],
+  ["attendance","Attendance (Present/Absent/Pending)","text"],
+  ["status","Status","text"],
+  ["reason","Reason","text"]
+ ]
+};
+
+function safeNum(val,fallback=0){
+ const n=Number(val);
+ return Number.isFinite(n)?n:fallback;
+}
+
+function emptyState(){
+ return {
+  nextIds:{
+   students:1,faculty:1,companies:1,drives:1,placement_drives:1,rooms:1,allocations:1,history:1
+  },
+  active:{
+   students:[],faculty:[],companies:[],drives:[],placement_drives:[],rooms:[],allocations:[]
+  },
+  deleted:{
+   students:[],faculty:[],companies:[],drives:[],placement_drives:[],rooms:[],allocations:[]
+  },
+  history:[]
+ };
+}
+
+function loadState(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(!raw){
+   const fresh=emptyState();
+   saveState(fresh);
+   return fresh;
+  }
+  const parsed=JSON.parse(raw);
+  const base=emptyState();
+  return {
+   nextIds:Object.assign(base.nextIds,parsed.nextIds||{}),
+   active:Object.assign(base.active,parsed.active||{}),
+   deleted:Object.assign(base.deleted,parsed.deleted||{}),
+   history:Array.isArray(parsed.history)?parsed.history:[]
+  };
+ }catch{
+  return emptyState();
+ }
+}
+
+function saveState(nextState){
+ state=nextState;
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+ }catch{
+  toast("Storage limit reached. Export backup JSON.");
+ }
+}
+
+let state=loadState();
+let current="dashboard";
+let allocationView="notice";
+let noticeDriveFilter="";
+let selectedCompanyId="";
+let skillFilterText="";
+let editing=null;
+let searchTerm="";
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function toast(message){
+ const el=document.getElementById("toast");
+ if(!el)return;
+ el.textContent=message;
+ el.classList.remove("hidden");
+ clearTimeout(window.__toastTimer);
+ window.__toastTimer=setTimeout(()=>el.classList.add("hidden"),3500);
+}
+
+function addHistory(actionType,summary,extra={}){
+ const id=safeNum(state.nextIds.history,1);
+ state.nextIds.history=id+1;
+ state.history.unshift({
+  id,
+  batch_id:extra.batch_id||null,
+  drive_id:extra.drive_id??null,
+  source_table:extra.source_table||null,
+  source_id:extra.source_id??null,
+  action_type:actionType,
+  action_summary:summary,
+  allocated_count:safeNum(extra.allocated_count,0),
+  created_at:new Date().toLocaleString("en-IN")
+ });
+}
+
+function titleFor(resource){
+ return pages.find(p=>p[1]===resource)?.[0]||resource;
+}
+
+function navigation(){
+ document.getElementById("navigation").innerHTML=pages.map(([label,key])=>
+  `<button class="navbtn ${current===key?'active':''}"
+    onclick="navigate('${key}')">${escapeHTML(label)}</button>`
+ ).join("");
+}
+
+function getCounts(){
+ const students=state.active.students||[];
+ const allocations=state.active.allocations||[];
+ return {
+  students:students.length,
+  placed_students:students.filter(s=>String(s.placement_status||"").toLowerCase()==="placed").length,
+  present_students:allocations.filter(a=>String(a.attendance||"").toLowerCase()==="present").length,
+  faculty:(state.active.faculty||[]).length,
+  companies:(state.active.companies||[]).length,
+  drives:(state.active.drives||[]).length,
+  placement_drives:(state.active.placement_drives||[]).length,
+  rooms:(state.active.rooms||[]).length,
+  allocations:allocations.length,
+  history:(state.history||[]).length
+ };
+}
+
+function parseSkills(raw){
+ return String(raw||"")
+  .toLowerCase()
+  .split(/[,;|/]+/)
+  .map(s=>s.trim())
+  .filter(Boolean);
+}
+
+function checkStudentMatch(student, reqSkillsRaw, minPctRaw){
+ const pct=safeNum(student.percentage,0);
+ const cutoff=Math.max(MIN_FLOOR_PCT, safeNum(minPctRaw, MIN_FLOOR_PCT));
+ const reqList=parseSkills(reqSkillsRaw);
+ const stSkillsStr=String(student.skills||"").toLowerCase();
+ const matched=reqList.filter(sk=>stSkillsStr.includes(sk));
+ const hasSkill=matched.length>0;
+
+ // Any student with >= 50% is included; if a higher cutoff is set, skill-matched >= 50% students are still included
+ const eligible = pct >= MIN_FLOOR_PCT && (pct >= cutoff || hasSkill);
+ return {
+  eligible,
+  pct,
+  matched,
+  hasSkill,
+  matchCount:matched.length,
+  tag: !eligible ? "Below 50%" : (pct < cutoff && hasSkill) ? "Skill Priority (50%+)" : hasSkill ? "Skill + Merit" : "50%+ Eligible"
+ };
+}
+
+function getEnrichedAllocations(driveIdFilter=""){
+ const studentsById=Object.fromEntries((state.active.students||[]).map(s=>[Number(s.id),s]));
+ const roomsById=Object.fromEntries((state.active.rooms||[]).map(r=>[Number(r.id),r]));
+ const facultyById=Object.fromEntries((state.active.faculty||[]).map(f=>[Number(f.id),f]));
+ const drivesById=Object.fromEntries((state.active.drives||[]).map(d=>[Number(d.id),d]));
+ const companiesById=Object.fromEntries((state.active.companies||[]).map(c=>[Number(c.id),c]));
+
+ let list=state.active.allocations||[];
+ if(driveIdFilter){
+  list=list.filter(a=>String(a.drive_id)===String(driveIdFilter));
+ }
+
+ return list
+  .slice()
+  .sort((a,b)=>(safeNum(a.room_id)-safeNum(b.room_id))||(safeNum(a.seat_number)-safeNum(b.seat_number))||(safeNum(a.id)-safeNum(b.id)))
+  .map(a=>{
+   const st=studentsById[Number(a.student_id)]||{};
+   const rm=roomsById[Number(a.room_id)]||{};
+   const fc=facultyById[Number(a.faculty_id)]||{};
+   const dr=drivesById[Number(a.drive_id)]||{};
+   const cp=companiesById[Number(dr.company_id)]||{};
+   return {
+    ...a,
+    roll_number:st.roll_number||"",
+    student_name:st.full_name||"",
+    student_branch:st.branch||"",
+    student_percentage:st.percentage??"",
+    student_skills:st.skills||"",
+    student_phone:st.phone||"",
+    student_email:st.email||"",
+    room_name:rm.room_name||rm.name||"",
+    room_location:rm.location||"",
+    room_capacity:rm.capacity??"",
+    faculty_name:fc.full_name||"",
+    faculty_department:fc.department||"",
+    drive_title:dr.drive_title||"",
+    drive_date:dr.drive_date||"",
+    company_name:cp.company_name||cp.name||""
+   };
+  });
+}
+
+function navigate(page){
+ current=page;
+ editing=null;
+ searchTerm="";
+ navigation();
+ render();
+ window.scrollTo(0,0);
+}
+
+function render(){
+ const el=document.getElementById("content");
+ if(!el)return;
+ if(current==="dashboard"){
+  renderDashboard(el);
+ }else if(current==="chat"){
+  renderChat(el);
+ }else if(current==="eligibility"){
+  renderEligibility(el);
+ }else if(current==="hall_tickets"){
+  renderHallTickets(el);
+ }else if(current==="history"){
+  renderHistoryPage(el);
+ }else{
+  renderResource(el,current);
+ }
+}
+
+function renderDashboard(el){
+ const counts=getCounts();
+ const stats=[
+  ["Active Students","students",""],
+  ["Placed Students","placed_students","green"],
+  ["Present in Drive","present_students","green"],
+  ["Faculty Coordinators","faculty",""],
+  ["Recruiting Companies","companies",""],
+  ["Placement Drives","drives",""],
+  ["Rooms / Labs","rooms",""],
+  ["Active Allocations","allocations","green"]
+ ];
+
+ el.innerHTML=`
+ <section class="hero">
+  <div>
+   <div class="college">CHALAPATHI INSTITUTE OF TECHNOLOGY</div>
+   <h2>DrivePilot AI</h2>
+   <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <button class="btn" onclick="navigate('students')">+ Add Students</button>
+    <button class="btn success" onclick="navigate('allocations')">⚡ Allocations &amp; Notice Board</button>
+    <button class="btn secondary" onclick="navigate('history')">🕘 History &amp; Deleted (${counts.history})</button>
+   </div>
+  </div>
+ </section>
+
+ <div class="heading">
+  <div>
+   <h2>Placement Cell Overview</h2>
+   <p class="muted">Live counts from browser localStorage • Min 50% + Skill Match Active</p>
+  </div>
+  <button class="btn secondary" onclick="exportBackupJSON()">⬇ Backup JSON</button>
+ </div>
+
+ <div class="cards">
+  ${stats.map(([label,key,cls])=>`
+   <div class="card ${cls}">
+    <div class="muted">${label}</div>
+    <div class="number">${counts[key]||0}</div>
+    <div class="muted">Local records</div>
+   </div>`).join("")}
+ </div>
+
+ <div class="panel">
+  <h3>Quick Module Access</h3>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+   ${pages.filter(p=>p[1]!=="dashboard").map(([label,key])=>`
+    <button class="btn secondary" onclick="navigate('${key}')">
+     ${escapeHTML(label)}
+    </button>
+   `).join("")}
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>Browser Data Administration</h3>
+  <div class="warning">
+   <h4 style="margin:0 0 8px;color:#b42318">Clear All Local Placement Data</h4>
+   <p class="muted" style="margin-bottom:14px">Removes all records and logs the reset action in History.</p>
+   <button class="btn danger" onclick="clearAllData()">Clear All Data</button>
+  </div>
+ </div>`;
+}
+
+function renderEligibility(el){
+ const companies=state.active.companies||[];
+ el.innerHTML=`
+ <div class="heading">
+  <div>
+   <h2>Company Eligibility &amp; Skill Checker</h2>
+   <p class="muted">Minimum 50% percentage rule with skill-first inclusion (Salesforce, SAP, Python, React, SQL, etc.)</p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <form onsubmit="runEligibilityCheck(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:flex-end">
+   <div class="field">
+    <label>Select Recruiting Company</label>
+    <select id="elig-company" onchange="onEligibilityCompanyChange(this.value)">
+     <option value="">-- Choose Company --</option>
+     ${companies.map(c=>`<option value="${c.id}" ${String(selectedCompanyId)===String(c.id)?"selected":""}>${escapeHTML(c.company_name||c.name)} — Min ${Math.max(50,safeNum(c.minimum_percentage,50))}% (${escapeHTML(c.job_role||"Role")})</option>`).join("")}
+    </select>
+   </div>
+   <div class="field">
+    <label>Skills Filter (e.g. Salesforce, SAP, Python)</label>
+    <input id="elig-skills" type="text" value="${escapeHTML(skillFilterText)}" placeholder="Salesforce, SAP, Python, SQL">
+   </div>
+   <button class="btn success" type="submit">Check Eligible Students</button>
+  </form>
+ </div>
+
+ <div id="eligibility-output"></div>`;
+
+ fetchEligibility();
+}
+
+function onEligibilityCompanyChange(cid){
+ selectedCompanyId=cid;
+ const comp=(state.active.companies||[]).find(c=>Number(c.id)===Number(cid));
+ if(comp && comp.required_skills){
+  skillFilterText=comp.required_skills;
+  const inp=document.getElementById("elig-skills");
+  if(inp)inp.value=skillFilterText;
+ }
+ fetchEligibility();
+}
+
+function runEligibilityCheck(e){
+ e.preventDefault();
+ selectedCompanyId=document.getElementById("elig-company").value;
+ skillFilterText=document.getElementById("elig-skills").value;
+ fetchEligibility();
+}
+
+function fetchEligibility(){
+ const out=document.getElementById("eligibility-output");
+ if(!out)return;
+ const comp=(state.active.companies||[]).find(c=>Number(c.id)===Number(selectedCompanyId));
+ const skillsQuery=skillFilterText.trim()||(comp?comp.required_skills:"")||"";
+ const reqList=parseSkills(skillsQuery);
+ const minPct=comp?Math.max(MIN_FLOOR_PCT,safeNum(comp.minimum_percentage,MIN_FLOOR_PCT)):MIN_FLOOR_PCT;
+
+ const list=(state.active.students||[])
+  .map(s=>({...s,chk:checkStudentMatch(s,skillsQuery,minPct)}))
+  .filter(s=>s.chk.eligible)
+  .sort((a,b)=>{
+   if(reqList.length>0 && b.chk.matchCount!==a.chk.matchCount){
+    return b.chk.matchCount-a.chk.matchCount;
+   }
+   return b.chk.pct-a.chk.pct;
+  });
+
+ const headingTitle=comp
+  ? `${escapeHTML(comp.company_name||comp.name)} — ${list.length} Eligible Students`
+  : `Eligible Students (Min 50%) — ${list.length} Found`;
+
+ out.innerHTML=`
+  <div class="panel">
+   <h3>${headingTitle}</h3>
+   <p class="muted">Floor: <strong>50% Min</strong> • Cutoff: <strong>${minPct}%</strong> • Skills: <strong>${escapeHTML(skillsQuery||"All 50%+ Students")}</strong></p>
+   ${!list.length?'<p class="muted">No students with 50%+ percentage match this criteria.</p>':`
+    <div class="tablewrap"><table><thead><tr>
+     <th>S.No</th><th>Roll No</th><th>Student Name</th><th>Branch</th><th>Percentage</th><th>Category</th><th>Matched Skills</th><th>All Skills</th>
+    </tr></thead><tbody>
+     ${list.map((s,i)=>`
+      <tr>
+       <td><strong>${i+1}</strong></td>
+       <td>${escapeHTML(s.roll_number||"-")}</td>
+       <td><strong>${escapeHTML(s.full_name)}</strong></td>
+       <td>${escapeHTML(s.branch||"-")}</td>
+       <td><span class="badge placed">${s.chk.pct.toFixed(2)}%</span></td>
+       <td><span class="badge ${s.chk.hasSkill?'skill':'placed'}">${escapeHTML(s.chk.tag)}</span></td>
+       <td>${s.chk.matched.length?s.chk.matched.map(sk=>`<span class="badge skill">${escapeHTML(sk)}</span>`).join(" "):'<span class="muted">-</span>'}</td>
+       <td>${escapeHTML(s.skills||"-")}</td>
+      </tr>
+     `).join("")}
+    </tbody></table></div>
+   `}
+  </div>`;
+}
+
+function renderHallTickets(el){
+ const drives=state.active.drives||[];
+ const list=getEnrichedAllocations(noticeDriveFilter);
+
+ el.innerHTML=`
+ <div class="heading no-print">
+  <div>
+   <h2>Printable Student Placement Hall Tickets</h2>
+   <p class="muted">Individual admit cards with roll number, room allocation, seat number, and faculty invigilator</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+   <select style="max-width:250px" onchange="changeNoticeDriveFilter(this.value)">
+    <option value="">All Drives (${list.length} Tickets)</option>
+    ${drives.map(d=>`<option value="${d.id}" ${String(noticeDriveFilter)===String(d.id)?"selected":""}>${escapeHTML(d.drive_title||"Drive #"+d.id)}</option>`).join("")}
+   </select>
+   <button class="btn" onclick="window.print()">🖨️ Print All Hall Tickets</button>
+  </div>
+ </div>
+
+ ${!list.length?`
+  <div class="panel"><p class="muted">No allocated students found yet.</p></div>
+ `:`
+  <div class="hall-grid">
+   ${list.map((row,idx)=>`
+    <div class="hall-ticket">
+     <div class="hall-top">
+      <div>
+       <div style="font-size:11px;font-weight:700;color:#176ab6;letter-spacing:.6px">CHALAPATHI INSTITUTE OF TECHNOLOGY</div>
+       <div style="font-size:15px;font-weight:800;color:#0b1e3a">PLACEMENT DRIVE HALL TICKET</div>
+      </div>
+      <span class="badge allocated">#${idx+1}</span>
+     </div>
+     <div class="hall-rows">
+      <div><strong>Name:</strong> ${escapeHTML(row.student_name||"-")}</div>
+      <div><strong>Roll No:</strong> ${escapeHTML(row.roll_number||"-")}</div>
+      <div><strong>Branch:</strong> ${escapeHTML(row.student_branch||"-")}</div>
+      <div><strong>Percentage:</strong> ${row.student_percentage!==""?escapeHTML(safeNum(row.student_percentage,0).toFixed(2)+"%"):"-"}</div>
+      <div><strong>Drive:</strong> ${escapeHTML(row.drive_title||row.company_name||"Campus Drive")}</div>
+      <div><strong>Skills:</strong> ${escapeHTML(row.student_skills||"-")}</div>
+      <div><strong>Faculty:</strong> ${escapeHTML(row.faculty_name||"-")}</div>
+      <div><strong>Attendance:</strong> <span class="badge ${String(row.attendance||"pending").toLowerCase()}">${escapeHTML(row.attendance||"Pending")}</span></div>
+     </div>
+     <div class="hall-badge-box">
+      <span>ROOM: ${escapeHTML(row.room_name||"TBA")} (${escapeHTML(row.room_location||"Block")})</span>
+      <span>SEAT NO: ${escapeHTML(row.seat_number||idx+1)}</span>
+     </div>
+    </div>
+   `).join("")}
+  </div>
+ `}`;
+}
+
+function renderHistoryPage(el){
+ const logs=state.history||[];
+ const deletedResources=["students","faculty","companies","drives","placement_drives","rooms","allocations"];
+ const deletedItems=[];
+ deletedResources.forEach(res=>{
+  (state.deleted[res]||[]).forEach(item=>{
+   deletedItems.push({resource:res,item});
+  });
+ });
+
+ el.innerHTML=`
+ <div class="heading">
+  <div>
+   <h2>History &amp; Deleted Records</h2>
+   <p class="muted">Complete log of every action plus deleted items you can restore anytime</p>
+  </div>
+  <button class="btn secondary" onclick="exportHistoryCSV()">⬇ Export History CSV</button>
+ </div>
+
+ <div class="panel">
+  <h3>Deleted Records (${deletedItems.length}) — Restore Available</h3>
+  ${!deletedItems.length?'<p class="muted">No deleted records right now.</p>':`
+   <div class="tablewrap"><table><thead><tr>
+    <th>S.No</th><th>Module</th><th>Record Summary</th><th>Action</th>
+   </tr></thead><tbody>
+    ${deletedItems.map(({resource,item},i)=>{
+     const label=item.full_name||item.company_name||item.name||item.drive_title||item.title||item.room_name||`ID #${item.id}`;
+     return `<tr>
+      <td><strong>${i+1}</strong></td>
+      <td><span class="badge deleted">${escapeHTML(titleFor(resource))}</span></td>
+      <td><strong>${escapeHTML(label)}</strong> <span class="muted">(ID: ${escapeHTML(item.id)})</span></td>
+      <td><button class="btn small success" onclick="restoreRecord('${escapeHTML(resource)}',${Number(item.id)})">↺ Restore</button></td>
+     </tr>`;
+    }).join("")}
+   </tbody></table></div>
+  `}
+ </div>
+
+ <div class="panel">
+  <div class="toolbar">
+   <h3 style="margin:0">Complete Activity &amp; Audit History (${logs.length})</h3>
+   <input class="searchbox" placeholder="🔍 Search history..." value="${escapeHTML(searchTerm)}" oninput="searchTerm=this.value;renderHistoryTableOnly()">
+  </div>
+  <div id="table-container"></div>
+ </div>`;
+
+ renderHistoryTableOnly();
+}
+
+function renderHistoryTableOnly(){
+ const container=document.getElementById("table-container");
+ if(!container)return;
+ const q=searchTerm.toLowerCase();
+ const rows=(state.history||[]).filter(r=>!q||Object.values(r).some(v=>String(v??"").toLowerCase().includes(q)));
+ if(!rows.length){
+  container.innerHTML='<p class="muted">No history entries yet.</p>';
+  return;
+ }
+ container.innerHTML=`
+  <div class="tablewrap"><table><thead><tr>
+   <th>S.No</th><th>Time</th><th>Action</th><th>Summary</th><th>Batch</th>
+  </tr></thead><tbody>
+   ${rows.map((r,i)=>`
+    <tr>
+     <td><strong>${i+1}</strong></td>
+     <td>${escapeHTML(r.created_at||"-")}</td>
+     <td><span class="badge ${String(r.action_type||"").toLowerCase()}">${escapeHTML(r.action_type||"LOG")}</span></td>
+     <td>${escapeHTML(r.action_summary||"")}</td>
+     <td>${escapeHTML(r.batch_id||"-")}</td>
+    </tr>
+   `).join("")}
+  </tbody></table></div>`;
+}
+
+function fieldHTML(field,value=""){
+ const [name,label,type]=field;
+ return `<div class="field">
+  <label>${escapeHTML(label)}</label>
+  <input name="${escapeHTML(name)}"
+   type="${type}"
+   step="${type==="number"?"any":""}"
+   value="${escapeHTML(value)}">
+ </div>`;
+}
+
+function formHTML(resource){
+ const fields=config[resource]||[];
+ const currentRecord=editing?.resource===resource?editing.record:{};
+
+ return `<div class="panel no-print">
+  <h3>${editing?"Edit":"Add New"} ${escapeHTML(titleFor(resource))}</h3>
+  <form onsubmit="saveRecord(event,'${resource}')">
+   <div class="formgrid">
+    ${fields.map(f=>fieldHTML(f,currentRecord[f[0]]??"")).join("")}
+   </div>
+   <div style="margin-top:18px;display:flex;gap:10px">
+    <button class="btn" type="submit">
+     ${editing?"Update Record":"Save Record"}
+    </button>
+    ${editing?`<button type="button" class="btn secondary" onclick="cancelEdit()">Cancel</button>`:""}
+   </div>
+  </form>
+ </div>`;
+}
+
+function uploadHTML(resource){
+ return `<div class="panel no-print">
+  <h3>Bulk Import ${escapeHTML(titleFor(resource))} (.csv)</h3>
+  <p class="muted">First row must be headers (e.g., roll_number, full_name, email, phone, branch, percentage, skills).</p>
+  <form onsubmit="uploadCSV(event,'${resource}')" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+   <div class="field" style="flex:1;min-width:240px">
+    <label>Choose CSV File</label>
+    <input type="file" accept=".csv" required>
+   </div>
+   <button class="btn" type="submit">Upload &amp; Import CSV</button>
+  </form>
+  <div id="upload-result"></div>
+ </div>`;
+}
+
+function autoAllocateHTML(){
+ const drives=state.active.drives||[];
+ return `<div class="alloc-box no-print">
+  <h3 style="margin-top:0;color:#104983">⚡ Automatic Room Division &amp; Allocation Engine (Min 50% + Skills)</h3>
+  <p class="muted">Includes 50%+ students and prioritizes matching skills across rooms, seats, and faculty invigilators.</p>
+  <form onsubmit="runAutoAllocate(event)" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:12px">
+   <div class="field" style="flex:1;min-width:210px">
+    <label>Select Placement Drive</label>
+    <select id="auto-drive-id">
+     <option value="">-- Default / First Drive --</option>
+     ${drives.map(d=>`<option value="${d.id}">Drive - ${escapeHTML(d.drive_title||"Drive #"+d.id)} (Min ${Math.max(50,safeNum(d.min_percentage,50))}%)</option>`).join("")}
+    </select>
+   </div>
+   <div class="field" style="min-width:200px">
+    <label>Priority Skills (Optional)</label>
+    <input id="auto-skills" type="text" placeholder="Salesforce, SAP, Python">
+   </div>
+   <div class="field" style="min-width:200px">
+    <label>Division Mode</label>
+    <select id="auto-mode">
+     <option value="equal">Equal Division Across Rooms</option>
+     <option value="capacity">Fill Room-by-Room Capacity</option>
+    </select>
+   </div>
+   <button class="btn success" type="submit">Run Auto Allocation</button>
+  </form>
+ </div>`;
+}
+
+function renderNoticeBoardHTML(){
+ const drives=state.active.drives||[];
+ const rows=getEnrichedAllocations(noticeDriveFilter);
+ const todayStr=new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+
+ const groups={};
+ rows.forEach(row=>{
+  const roomKey=row.room_name?`${row.room_name} (ID ${row.room_id||"-"})`:`Room #${row.room_id||"Unassigned"}`;
+  if(!groups[roomKey]){
+   groups[roomKey]={
+    roomName:row.room_name||`Room #${row.room_id||"Unassigned"}`,
+    location:row.room_location||"Main Academic Block",
+    capacity:row.room_capacity||"-",
+    facultyName:row.faculty_name||"Assigned Coordinator",
+    facultyDept:row.faculty_department||"",
+    driveTitle:row.drive_title||"Campus Recruitment Drive",
+    companyName:row.company_name||"",
+    driveDate:row.drive_date||todayStr,
+    batchId:row.batch_id||"-",
+    students:[]
+   };
+  }
+  groups[roomKey].students.push(row);
+ });
+
+ const roomKeys=Object.keys(groups);
+ const firstGroup=roomKeys.length?groups[roomKeys[0]]:null;
+
+ return `
+ <div class="panel no-print" style="background:#f8fbff">
+  <div class="toolbar" style="margin-bottom:0">
+   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <div class="field" style="min-width:240px">
+     <label>Filter Notice Board by Drive</label>
+     <select onchange="changeNoticeDriveFilter(this.value)">
+      <option value="">All Active Allocations (${rows.length} Students)</option>
+      ${drives.map(d=>`<option value="${d.id}" ${String(noticeDriveFilter)===String(d.id)?"selected":""}>${escapeHTML(d.drive_title||"Drive #"+d.id)}</option>`).join("")}
+     </select>
+    </div>
+   </div>
+   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <button class="btn secondary" onclick="navigate('hall_tickets')">🎫 Open Hall Tickets</button>
+    <button class="btn" onclick="window.print()">🖨️ Print Notice Board Sheet</button>
+   </div>
+  </div>
+ </div>
+
+ ${!roomKeys.length?`
+  <div class="panel">
+   <p class="muted">No room allocations yet. Add students &amp; rooms first, then run <strong>Automatic Room Division</strong>.</p>
+  </div>
+ `:`
+  <div class="notice-board-wrapper">
+   <div class="notice-header">
+    <h2>Chalapathi Institute of Technology</h2>
+    <h3>Training &amp; Placement Cell — Room-Wise Student Allotment &amp; Attendance Sheet</h3>
+    <div class="notice-meta">
+     <span>Drive: ${escapeHTML(firstGroup.companyName ? firstGroup.companyName + " - " + firstGroup.driveTitle : firstGroup.driveTitle)}</span>
+     <span>Total Rooms: ${roomKeys.length} | Total Allotted: ${rows.length}</span>
+     <span>Date: ${escapeHTML(todayStr)}</span>
+    </div>
+   </div>
+
+   ${roomKeys.map((key,rIdx)=>{
+    const g=groups[key];
+    return `
+    <div class="room-sheet">
+     <div class="room-sheet-banner">
+      <div>
+       <h4>Room ${rIdx+1}: ${escapeHTML(g.roomName)}</h4>
+       <div class="muted" style="margin-top:3px">Location: <strong>${escapeHTML(g.location)}</strong> | Batch: <strong>${escapeHTML(g.batchId)}</strong></div>
+      </div>
+      <div style="text-align:right;font-size:13px">
+       <div>Faculty Invigilator: <strong>${escapeHTML(g.facultyName)}</strong> ${g.facultyDept?`(${escapeHTML(g.facultyDept)})`:""}</div>
+       <div style="margin-top:3px">Allotted Count: <strong>${g.students.length}</strong> ${g.capacity!=="-"?`/ Capacity: ${escapeHTML(g.capacity)}`:""}</div>
+      </div>
+     </div>
+
+     <table>
+      <thead>
+       <tr>
+        <th style="width:60px">Seat</th>
+        <th style="width:125px">Roll Number</th>
+        <th>Student Name</th>
+        <th style="width:85px">Branch</th>
+        <th style="width:85px">%</th>
+        <th>Skills</th>
+        <th style="width:170px" class="no-print">Attendance</th>
+       </tr>
+      </thead>
+      <tbody>
+       ${g.students.map((st,sIdx)=>{
+        const att=st.attendance||"Pending";
+        const pctNum=safeNum(st.student_percentage,0);
+        return `
+        <tr>
+         <td><strong>${st.seat_number||(sIdx+1)}</strong></td>
+         <td><strong>${escapeHTML(st.roll_number||("CIT-"+String(st.student_id).padStart(3,"0")))}</strong></td>
+         <td>${escapeHTML(st.student_name||("Student #"+st.student_id))}</td>
+         <td>${escapeHTML(st.student_branch||"-")}</td>
+         <td>${pctNum.toFixed(2)}%</td>
+         <td>${escapeHTML(st.student_skills||"-")}</td>
+         <td class="no-print">
+          <div style="display:flex;gap:4px;align-items:center">
+           <button class="btn small ${att==='Present'?'success':'secondary'}" onclick="setAttendance(${Number(st.id)},'Present')">P</button>
+           <button class="btn small ${att==='Absent'?'danger':'secondary'}" onclick="setAttendance(${Number(st.id)},'Absent')">A</button>
+           <span class="badge ${att.toLowerCase()}">${escapeHTML(att)}</span>
+          </div>
+         </td>
+        </tr>`;
+       }).join("")}
+      </tbody>
+     </table>
+
+     <div class="notice-sign-row">
+      <span>Invigilator Signature: ______________________</span>
+      <span>Training &amp; Placement Officer (TPO)</span>
+     </div>
+    </div>`;
+   }).join("")}
+  </div>
+ `}`;
+}
+
+function setAttendance(allocationId,status){
+ const rec=(state.active.allocations||[]).find(a=>Number(a.id)===Number(allocationId));
+ if(!rec)return;
+ rec.attendance=status;
+ addHistory("UPDATED",`Marked attendance as ${status} for allocation #${allocationId}`,{source_table:"allocations",source_id:allocationId});
+ saveState(state);
+ toast(`Marked as ${status}`);
+ render();
+}
+
+function changeNoticeDriveFilter(val){
+ noticeDriveFilter=val;
+ render();
+}
+
+function switchAllocationView(view){
+ allocationView=view;
+ render();
+}
+
+function runAutoAllocate(event){
+ event.preventDefault();
+ const selectedId=document.getElementById("auto-drive-id").value;
+ const mode=document.getElementById("auto-mode").value;
+ const skillEl=document.getElementById("auto-skills");
+ const extraSkills=skillEl?skillEl.value:"";
+
+ const drives=state.active.drives||[];
+ const drive=selectedId
+  ? drives.find(d=>Number(d.id)===Number(selectedId))
+  : drives[0];
+
+ const did=drive?Number(drive.id):1;
+ const minPct=Math.max(MIN_FLOOR_PCT, drive?safeNum(drive.min_percentage,MIN_FLOOR_PCT):MIN_FLOOR_PCT);
+ const branchesRaw=drive?String(drive.eligible_branches||"ALL").trim().toUpperCase():"ALL";
+ const skillsComb=[extraSkills, drive?drive.required_skills:""].filter(Boolean).join(", ");
+ const reqList=parseSkills(skillsComb);
+ const maxGroupSize=Math.max(1, drive?safeNum(drive.group_size,50):50);
+ const driveLabel=drive?(drive.drive_title||`Drive #${did}`):"Default Campus Drive";
+
+ let scored=(state.active.students||[])
+  .map(s=>({student:s, chk:checkStudentMatch(s, skillsComb, minPct)}))
+  .filter(item=>item.chk.eligible);
+
+ if(branchesRaw && branchesRaw!=="ALL"){
+  const allowed=branchesRaw.split(",").map(b=>b.trim()).filter(Boolean);
+  scored=scored.filter(item=>allowed.includes(String(item.student.branch||"").trim().toUpperCase()));
+ }
+
+ scored.sort((a,b)=>{
+  if(reqList.length>0 && b.chk.matchCount!==a.chk.matchCount){
+   return b.chk.matchCount-a.chk.matchCount;
+  }
+  return b.chk.pct-a.chk.pct;
+ });
+
+ const eligible=scored.map(x=>x.student);
+
+ if(!eligible.length){
+  toast("No eligible students found (>= 50%).");
+  return;
+ }
+
+ const rooms=state.active.rooms||[];
+ const faculty=state.active.faculty||[];
+ if(!rooms.length){
+  toast("Add at least one Room in the Rooms tab first.");
+  return;
+ }
+
+ state.active.allocations=(state.active.allocations||[]).filter(a=>Number(a.drive_id)!==did);
+
+ const batchId="BATCH-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ const totalStudents=eligible.length;
+ const equalShare=Math.max(1, Math.ceil(totalStudents/rooms.length));
+
+ let allocatedCount=0;
+ let studentIdx=0;
+ const roomSummary=[];
+
+ rooms.forEach((room,rIdx)=>{
+  if(studentIdx>=totalStudents)return;
+  const roomCap=Math.max(1, safeNum(room.capacity, maxGroupSize));
+  const targetCount=mode==="equal"?Math.min(roomCap,equalShare):Math.min(roomCap,maxGroupSize);
+  const assignedFac=faculty.length?faculty[rIdx%faculty.length]:null;
+  let roomAllocated=0;
+
+  for(let seat=1;seat<=targetCount && studentIdx<totalStudents;seat++){
+   const st=eligible[studentIdx];
+   const allocId=safeNum(state.nextIds.allocations,1);
+   state.nextIds.allocations=allocId+1;
+   state.active.allocations.push({
+    id:allocId,
+    drive_id:did,
+    student_id:st.id,
+    faculty_id:assignedFac?assignedFac.id:null,
+    room_id:room.id,
+    group_number:rIdx+1,
+    seat_number:seat,
+    attendance:"Pending",
+    status:"Allocated",
+    reason:`${st.full_name} -> ${room.room_name||room.name} Seat #${seat}`,
+    batch_id:batchId
+   });
+   allocatedCount++;
+   roomAllocated++;
+   studentIdx++;
+  }
+  if(roomAllocated>0){
+   roomSummary.push(`${room.room_name||room.name}: ${roomAllocated}`);
+  }
+ });
+
+ if(drive){
+  drive.total_students=allocatedCount;
+  drive.status="Allocated";
+ }
+
+ const splitInfo=roomSummary.join(", ");
+ addHistory(
+  "ALLOCATION",
+  `Auto-divided ${allocatedCount}/${totalStudents} (50%+ & skill-matched) students for ${driveLabel} [${splitInfo}]`,
+  {batch_id:batchId,drive_id:did,allocated_count:allocatedCount}
+ );
+ saveState(state);
+ allocationView="notice";
+ toast(`Allocated ${allocatedCount} of ${totalStudents} students (${splitInfo})`);
+ render();
+}
+
+function filterRows(rows){
+ if(!searchTerm)return rows;
+ const q=searchTerm.toLowerCase();
+ return rows.filter(r=>Object.values(r).some(v=>String(v??"").toLowerCase().includes(q)));
+}
+
+function updateSearch(val){
+ searchTerm=val;
+ renderTableOnly();
+}
+
+function renderTableOnly(){
+ const container=document.getElementById("table-container");
+ if(!container)return;
+ const allRows=state.active[current]||[];
+ const rows=filterRows(allRows);
+
+ if(!rows.length){
+  container.innerHTML='<p class="muted">No records added yet.</p>';
+  return;
+ }
+
+ const hiddenCols=new Set(["id"]);
+ const columns=Object.keys(rows[0]).filter(c=>!hiddenCols.has(c));
+
+ let html=`<div class="tablewrap"><table><thead><tr>
+  <th>S.No</th>
+  ${columns.map(c=>`<th>${escapeHTML(c.replaceAll("_"," "))}</th>`).join("")}
+  <th>Actions</th>
+  </tr></thead><tbody>`;
+
+ rows.forEach((row,index)=>{
+  html+="<tr>";
+  html+=`<td><strong>${index+1}</strong></td>`;
+  columns.forEach(col=>{
+   const val=row[col];
+   if(col==="status"||col==="placement_status"||col==="attendance"){
+    const cls=String(val||"").toLowerCase();
+    html+=`<td><span class="badge ${cls}">${escapeHTML(val)}</span></td>`;
+   }else if(col==="percentage" && val!==undefined && val!==""){
+    html+=`<td>${safeNum(val,0).toFixed(2)}%</td>`;
+   }else{
+    html+=`<td>${escapeHTML(val)}</td>`;
+   }
+  });
+  html+=`<td><div class="actions">
+   <button class="btn small" onclick="startEdit('${current}',${Number(row.id)})">Edit</button>
+   <button class="btn small danger" onclick="deleteRecord('${current}',${Number(row.id)})">Delete</button>
+  </div></td>`;
+  html+="</tr>";
+ });
+
+ html+="</tbody></table></div>";
+ container.innerHTML=html;
+}
+
+function renderResource(el,resource){
+ const title=titleFor(resource);
+ const rows=state.active[resource]||[];
+
+ let html=`
+ <div class="heading no-print">
+  <div>
+   <h2>${escapeHTML(title)}</h2>
+   <p class="muted">Saved in browser storage • All changes &amp; deletes appear in History &amp; Deleted</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+   ${resource==="allocations"?`<button class="btn" onclick="window.print()">🖨️ Print Notice Board</button>`:""}
+   <button class="btn secondary" onclick="exportResourceCSV('${resource}')">⬇ Export CSV</button>
+   <button class="btn secondary" onclick="render()">↻ Refresh</button>
+  </div>
+ </div>`;
+
+ if(resource==="allocations"){
+  html+=autoAllocateHTML();
+  html+=`
+  <div class="tab-pills no-print">
+   <button class="btn ${allocationView==='notice'?'':'secondary'}" onclick="switchAllocationView('notice')">📋 Printable Notice Board &amp; Attendance</button>
+   <button class="btn ${allocationView==='manage'?'':'secondary'}" onclick="switchAllocationView('manage')">⚙️ Manual Edit &amp; Raw Table (${rows.length})</button>
+  </div>`;
+
+  if(allocationView==="notice"){
+   html+=renderNoticeBoardHTML();
+   el.innerHTML=html;
+   return;
+  }
+ }
+
+ if(config[resource]){
+  html+=formHTML(resource);
+ }
+
+ if(["students","faculty"].includes(resource)){
+  html+=uploadHTML(resource);
+ }
+
+ html+=`<div class="panel no-print">
+  <div class="toolbar">
+   <h3 style="margin:0">${escapeHTML(title)} (${rows.length})</h3>
+   <input class="searchbox" placeholder="🔍 Search in ${escapeHTML(title.toLowerCase())}..." value="${escapeHTML(searchTerm)}" oninput="updateSearch(this.value)">
+  </div>
+  <div id="table-container"></div>
+ </div>`;
+
+ el.innerHTML=html;
+ renderTableOnly();
+}
+
+function saveRecord(event,resource){
+ event.preventDefault();
+ const form=event.target;
+ const values={};
+ for(const input of form.querySelectorAll("[name]")){
+  const rawVal=input.value.trim();
+  if(rawVal!==""){
+   if(input.type==="number"){
+    const parsed=Number(rawVal);
+    values[input.name]=Number.isFinite(parsed)?parsed:0;
+   }else{
+    values[input.name]=rawVal;
+   }
+  }
+ }
+ if(!Object.keys(values).length){
+  toast("Enter valid fields");
+  return;
+ }
+
+ const list=state.active[resource]||[];
+ if(editing?.resource===resource){
+  const idx=list.findIndex(r=>Number(r.id)===Number(editing.record.id));
+  if(idx>-1){
+   list[idx]={...list[idx],...values};
+   addHistory("UPDATED",`Updated ${titleFor(resource)} #${editing.record.id}`,{source_table:resource,source_id:editing.record.id});
+  }
+  editing=null;
+  toast("Record updated");
+ }else{
+  const newId=safeNum(state.nextIds[resource],1);
+  state.nextIds[resource]=newId+1;
+  list.push({id:newId,...values});
+  const label=values.full_name||values.company_name||values.drive_title||values.title||values.room_name||`Record #${newId}`;
+  addHistory("ADDED",`Added to ${titleFor(resource)}: ${label}`,{source_table:resource,source_id:newId});
+  toast("Record added");
+ }
+
+ saveState(state);
+ render();
+}
+
+function startEdit(resource,id){
+ const record=(state.active[resource]||[]).find(r=>Number(r.id)===Number(id));
+ if(!record)return;
+ editing={resource,record};
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function cancelEdit(){
+ editing=null;
+ render();
+}
+
+function deleteRecord(resource,id){
+ if(!confirm("Delete this record? It will move to History & Deleted tab."))return;
+ const list=state.active[resource]||[];
+ const idx=list.findIndex(r=>Number(r.id)===Number(id));
+ if(idx===-1)return;
+ const [removed]=list.splice(idx,1);
+ state.deleted[resource]=state.deleted[resource]||[];
+ state.deleted[resource].unshift(removed);
+
+ const label=removed.full_name||removed.company_name||removed.name||removed.drive_title||removed.title||removed.room_name||`#${id}`;
+ addHistory("DELETED",`Deleted from ${titleFor(resource)} -> ${label}`,{source_table:resource,source_id:id});
+ saveState(state);
+ toast("Moved to History & Deleted");
+ render();
+}
+
+function restoreRecord(resource,id){
+ const delList=state.deleted[resource]||[];
+ const idx=delList.findIndex(r=>Number(r.id)===Number(id));
+ if(idx===-1)return;
+ const [item]=delList.splice(idx,1);
+ state.active[resource]=state.active[resource]||[];
+ state.active[resource].push(item);
+
+ const label=item.full_name||item.company_name||item.name||item.drive_title||item.title||item.room_name||`#${id}`;
+ addHistory("RESTORED",`Restored ${titleFor(resource)} record: ${label}`,{source_table:resource,source_id:id});
+ saveState(state);
+ toast(`Restored back to ${titleFor(resource)}`);
+ render();
+}
+
+function parseCSVLine(line){
+ const out=[];
+ let cur="";
+ let inQuotes=false;
+ for(let i=0;i<line.length;i++){
+  const ch=line[i];
+  if(ch==='"'){
+   inQuotes=!inQuotes;
+  }else if(ch==="," && !inQuotes){
+   out.push(cur.trim());
+   cur="";
+  }else{
+   cur+=ch;
+  }
+ }
+ out.push(cur.trim());
+ return out;
+}
+
+function uploadCSV(event,resource){
+ event.preventDefault();
+ const file=event.target.querySelector('input[type=file]').files[0];
+ const box=document.getElementById("upload-result");
+ if(!file)return;
+
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const lines=String(reader.result||"").split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(lines.length<2){
+   box.innerHTML='<div class="message error">CSV must have headers and at least one row.</div>';
+   return;
+  }
+  const headers=parseCSVLine(lines[0]).map(h=>h.toLowerCase().replaceAll(" ","_"));
+  const allowed=new Set((config[resource]||[]).map(f=>f[0]));
+  let inserted=0;
+
+  for(let i=1;i<lines.length;i++){
+   const vals=parseCSVLine(lines[i]);
+   const obj={};
+   headers.forEach((h,idx)=>{
+    if(allowed.has(h) && vals[idx]!==undefined && vals[idx]!==""){
+     if(["percentage","minimum_percentage","min_percentage","package_lpa","capacity","vacancies","group_size"].includes(h)){
+      const num=Number(vals[idx]);
+      obj[h]=Number.isFinite(num)?num:0;
+     }else{
+      obj[h]=vals[idx];
+     }
+    }
+   });
+   if(Object.keys(obj).length){
+    const id=safeNum(state.nextIds[resource],1);
+    state.nextIds[resource]=id+1;
+    state.active[resource].push({id,...obj});
+    inserted++;
+   }
+  }
+
+  if(inserted>0){
+   addHistory("BULK_UPLOAD",`Imported ${inserted} ${resource} records from '${file.name}'.`,{allocated_count:inserted});
+   saveState(state);
+   box.innerHTML=`<div class="message">Imported ${inserted} records successfully.</div>`;
+   toast(`${inserted} records imported`);
+   render();
+  }else{
+   box.innerHTML='<div class="message error">No matching columns found in CSV.</div>';
+  }
+ };
+ reader.readAsText(file);
+}
+
+function downloadFile(filename,content,mime){
+ const blob=new Blob([content],{type:mime});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=filename;
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function toCSV(rows){
+ if(!rows.length)return "No records available\n";
+ const cols=Object.keys(rows[0]);
+ const esc=v=>`"${String(v??"").replaceAll('"','""')}"`;
+ return [cols.map(esc).join(","),...rows.map(r=>cols.map(c=>esc(r[c])).join(","))].join("\n");
+}
+
+function exportResourceCSV(resource){
+ downloadFile(`${resource}_report.csv`,toCSV(state.active[resource]||[]),"text/csv;charset=utf-8;");
+}
+
+function exportHistoryCSV(){
+ downloadFile("drivepilot_history.csv",toCSV(state.history||[]),"text/csv;charset=utf-8;");
+}
+
+function exportBackupJSON(){
+ downloadFile("drivepilot_backup.json",JSON.stringify(state,null,2),"application/json");
+}
+
+function clearAllData(){
+ const answer=prompt("Type CLEAR to wipe all active and deleted placement data:");
+ if(answer!=="CLEAR"){
+  if(answer!==null)toast("Cancelled. Type CLEAR exactly.");
+  return;
+ }
+ state.active={students:[],faculty:[],companies:[],drives:[],placement_drives:[],rooms:[],allocations:[]};
+ state.deleted={students:[],faculty:[],companies:[],drives:[],placement_drives:[],rooms:[],allocations:[]};
+ addHistory("RESET","All placement records cleared.");
+ saveState(state);
+ toast("All placement data cleared");
+ render();
+}
+
+function renderChat(el){
+ el.innerHTML=`
+ <div class="heading">
+  <div>
+   <h2>DrivePilot AI Assistant</h2>
+   <p class="muted">Instant local queries on your entered students, skills (Salesforce, SAP, Python, etc.), 50%+ eligibility, attendance, and history</p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="chatbox" id="chatbox">
+   <div class="bubble bot">Ready! Ask anything about your entered data — e.g., "Salesforce students", "SAP skills", "Students above 50%", "Top 10 students", "Attendance summary", or "History".</div>
+  </div>
+
+  <form class="chatrow" onsubmit="sendChat(event)">
+   <input id="chat-input" placeholder="Type any question (Salesforce, SAP, 50%+, branch, skills)..." required>
+   <button class="btn" type="submit">Send</button>
+  </form>
+
+  <div style="margin-top:15px;display:flex;gap:8px;flex-wrap:wrap">
+   <button class="btn secondary" onclick="quickChat('Database summary')">Summary</button>
+   <button class="btn secondary" onclick="quickChat('Salesforce skills')">Salesforce</button>
+   <button class="btn secondary" onclick="quickChat('SAP skills')">SAP</button>
+   <button class="btn secondary" onclick="quickChat('Students above 50%')">50%+ Eligible</button>
+   <button class="btn secondary" onclick="quickChat('Top 10 students')">Top 10</button>
+   <button class="btn secondary" onclick="quickChat('Attendance summary')">Attendance</button>
+  </div>
+ </div>`;
+}
+
+function addBubble(message,type){
+ const box=document.getElementById("chatbox");
+ if(!box)return;
+ const bubble=document.createElement("div");
+ bubble.className="bubble "+type;
+ bubble.textContent=message;
+ box.appendChild(bubble);
+ box.scrollTop=box.scrollHeight;
+}
+
+function computeChatReply(raw){
+ const q=raw.toLowerCase().trim();
+ const students=state.active.students||[];
+ const allocs=state.active.allocations||[];
+
+ if(q.includes("attendance")||q.includes("present")||q.includes("absent")){
+  const p=allocs.filter(a=>a.attendance==="Present").length;
+  const a=allocs.filter(x=>x.attendance==="Absent").length;
+  const pend=allocs.length-p-a;
+  return `ATTENDANCE SUMMARY:\n• Present: ${p}\n• Absent: ${a}\n• Pending: ${pend}`;
+ }
+ if(q.includes("delete")||q.includes("history")||q.includes("restore")){
+  const logs=(state.history||[]).slice(0,15);
+  return logs.length
+   ? "RECENT HISTORY:\n"+logs.map((l,i)=>`${i+1}. [${l.action_type}] ${l.action_summary} (${l.created_at})`).join("\n")
+   : "No history logs yet.";
+ }
+ const pctMatch=q.match(/(?:above|greater than|over|>=|>|min)\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*%/);
+ if(pctMatch){
+  const th=Math.max(MIN_FLOOR_PCT, safeNum(pctMatch[1]||pctMatch[2], MIN_FLOOR_PCT));
+  const list=students.filter(s=>safeNum(s.percentage,0)>=th).sort((a,b)=>safeNum(b.percentage,0)-safeNum(a.percentage,0));
+  return list.length
+   ? `STUDENTS >= ${th}% (${list.length}):\n`+list.map((s,i)=>`${i+1}. ${s.full_name} | ${s.branch||"-"} | ${safeNum(s.percentage,0).toFixed(2)}% | ${s.skills||"-"}`).join("\n")
+   : `No students >= ${th}%.`;
+ }
+ if(q.includes("top")||q.includes("rank")||q.includes("merit")){
+  const top=students.slice().sort((a,b)=>safeNum(b.percentage,0)-safeNum(a.percentage,0)).slice(0,10);
+  return top.length
+   ? "TOP STUDENTS:\n"+top.map((s,i)=>`${i+1}. ${s.full_name} (${s.branch||"-"}) - ${safeNum(s.percentage,0).toFixed(2)}% | ${s.skills||"-"}`).join("\n")
+   : "No students added yet.";
+ }
+ const branches=["cse","ece","eee","mech","civil","it","aiml","aids"];
+ const foundBranch=branches.find(b=>new RegExp(`\\b${b}\\b`).test(q));
+ if(foundBranch){
+  const bUpper=foundBranch.toUpperCase();
+  const list=students.filter(s=>String(s.branch||"").toUpperCase()===bUpper);
+  return list.length
+   ? `${bUpper} STUDENTS (${list.length}):\n`+list.map((s,i)=>`${i+1}. ${s.full_name} | ${safeNum(s.percentage,0).toFixed(2)}% | ${s.skills||"-"}`).join("\n")
+   : `No students in ${bUpper}.`;
+ }
+ if(q.includes("branch")){
+  const map={};
+  students.forEach(s=>{
+   const b=s.branch||"Other";
+   map[b]=(map[b]||0)+1;
+  });
+  return Object.keys(map).length
+   ? "BRANCH SUMMARY:\n"+Object.entries(map).map(([b,c])=>`• ${b}: ${c} students`).join("\n")
+   : "No student branch records yet.";
+ }
+ const skills=["salesforce","sap","python","java","react","javascript","sql","mysql","c++","html","css","fastapi","git","pandas","excel"];
+ const foundSkill=skills.find(sk=>q.includes(sk));
+ if(foundSkill){
+  const list=students.filter(s=>String(s.skills||"").toLowerCase().includes(foundSkill));
+  return list.length
+   ? `STUDENTS WITH ${foundSkill.toUpperCase()} (${list.length}):\n`+list.map((s,i)=>`${i+1}. ${s.full_name} (${s.branch||"-"}) - ${safeNum(s.percentage,0).toFixed(2)}% | ${s.skills||"-"}`).join("\n")
+   : `No students with ${foundSkill.toUpperCase()}.`;
+ }
+ const c=getCounts();
+ return `LIVE SUMMARY:\n• Students: ${c.students}\n• Faculty: ${c.faculty}\n• Companies: ${c.companies}\n• Drives: ${c.drives}\n• Rooms: ${c.rooms}\n• Allocations: ${c.allocations}\n• History Logs: ${c.history}`;
+}
+
+function sendChat(event){
+ event.preventDefault();
+ const input=document.getElementById("chat-input");
+ if(!input)return;
+ const msg=input.value.trim();
+ if(!msg)return;
+ input.value="";
+ addBubble(msg,"user");
+ addBubble(computeChatReply(msg),"bot");
+}
+
+function quickChat(msg){
+ addBubble(msg,"user");
+ addBubble(computeChatReply(msg),"bot");
+}
+
+navigation();
+render();
+</script>
+</body>
+</html>
